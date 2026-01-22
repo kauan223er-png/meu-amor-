@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Meu Amor ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Música -->
+<audio id="musica" loop></audio>
+
+<!-- Botão música -->
+<div class="music-balloon" onclick="playPause()">🎶</div>
+
+<!-- Corações -->
+<div class="hearts"></div>
+
+<main class="container">
+  <h1>Você é Meu Lugar ❤️</h1>
+  <p class="texto">Esse site é um pedacinho do amor que sinto por você.</p>
+
+  <!-- CARROSSEL DE FOTOS -->
+  <section class="carousel">
+    <button class="carousel__btn left" onclick="prevSlide()">‹</button>
+
+    <div class="carousel__track-container">
+      <ul class="carousel__track"></ul>
+    </div>
+
+    <button class="carousel__btn right" onclick="nextSlide()">›</button>
+
+    <!-- MINIATURAS -->
+    <div class="carousel__thumbs" id="thumbs"></div>
+  </section>
+
+  <!-- PAINEL DE ADIÇÃO -->
+  <section class="add-panel">
+    <h2>Adicionar fotos e música 💖</h2>
+
+    <!-- ADICIONAR FOTOS -->
+    <label class="upload-btn">
+      📷 Adicionar Fotos
+      <input type="file" accept="image/*" multiple onchange="adicionarFotos(event)">
+    </label>
+
+    <!-- ADICIONAR MÚSICA ONLINE -->
+    <div class="music-url">
+      <input type="text" id="musicURL" placeholder="Cole aqui o link da música (.mp3)">
+      <button onclick="adicionarMusica()">🎶 Usar Música</button>
+
+      <!-- BOTÃO SALVAR MÚSICA -->
+      <button onclick="salvarMusica()">Salvar música para sempre</button>
+    </div>
+  </section>
+
+  <!-- EDITOR DE TEXTO -->
+  <section class="editor">
+    <h2>Escreva sua mensagem 💖</h2>
+    <textarea id="textoUsuario" placeholder="Digite aqui o que você sente..."></textarea>
+    <div class="editor-buttons">
+      <button onclick="atualizarCarta()">Atualizar Carta</button>
+      <button onclick="salvarCarta()">Salvar Permanente</button>
+    </div>
+  </section>
+
+  <!-- ENVELOPE -->
+  <section class="envelope-area">
+    <div class="envelop" id="envelope">
+      <div class="envelop__back"></div>
+      <div class="envelop__front"></div>
+      <div class="envelop__top"></div>
+      <div class="envelop__seal">💌</div>
+
+      <div class="envelop__content">
+        <p id="textoCarta">
+          Clique no botão "Abrir" e surpreenda ❤️
+        </p>
+      </div>
+    </div>
+
+    <!-- BOTÃO ABRIR -->
+    <button class="btn-open" onclick="abrirEnvelope()">Abrir</button>
+  </section>
+
+  <footer>Feito com amor verdadeiro 💘</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+

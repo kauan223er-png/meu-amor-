@@ -1,0 +1,330 @@
+/* ===================== ESTILO GERAL ===================== */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #1b1b2f, #4e4376);
+  color: white;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+.texto {
+  font-size: 1.2em;
+  opacity: 0.9;
+}
+
+/* ===================== MUSIC BALLOON ===================== */
+.music-balloon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2em;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,.4);
+}
+
+/* ===================== CORAÇÕES ===================== */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.coracao {
+  position: absolute;
+  top: -50px;
+  animation-name: cair;
+  animation-timing-function: linear;
+}
+
+@keyframes cair {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* ===================== CARROSSEL ===================== */
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 60px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.carousel__track-container {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0,0,0,.4);
+  background: rgba(255,255,255,0.1);
+}
+
+.carousel__track {
+  display: flex;
+  transition: transform 0.8s cubic-bezier(.22, .61, .36, 1);
+}
+
+.carousel__track li {
+  min-width: 100%;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.carousel__track img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 25px;
+  transition: 0.8s;
+}
+
+.carousel__btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 2.2em;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+.carousel__btn:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* MINIATURAS */
+.carousel__thumbs {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.carousel__thumbs img {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 12px;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: 0.4s;
+  border: 2px solid transparent;
+}
+
+.carousel__thumbs img.active-thumb {
+  opacity: 1;
+  border-color: white;
+}
+
+/* ===================== PAINEL DE ADIÇÃO ===================== */
+.add-panel {
+  margin: 60px auto;
+  padding: 30px;
+  max-width: 700px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  text-align: left;
+}
+
+.add-panel h2 {
+  margin-bottom: 20px;
+}
+
+.upload-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff3c6f, #ff85a2);
+  border-radius: 30px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.upload-btn input {
+  display: none;
+}
+
+.music-url {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.music-url input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+}
+
+/* ===================== EDITOR ===================== */
+.editor {
+  margin: 40px auto;
+  max-width: 700px;
+  text-align: left;
+}
+
+.editor textarea {
+  width: 100%;
+  height: 150px;
+  border-radius: 20px;
+  padding: 15px;
+  border: none;
+  resize: none;
+}
+
+.editor-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.editor button {
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff3c6f, #ff85a2);
+  color: white;
+}
+
+/* ===================== ENVELOPE ===================== */
+.envelope-area {
+  margin: 60px auto;
+}
+
+.envelop {
+  width: 360px;
+  height: 220px;
+  position: relative;
+  margin: 0 auto;
+}
+
+.envelop__back,
+.envelop__front,
+.envelop__top {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+}
+
+.envelop__front {
+  transform: translateY(20px);
+}
+
+.envelop__top {
+  height: 50%;
+  background: rgba(255,255,255,0.25);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: 0.5s;
+}
+
+.envelop.open .envelop__top {
+  transform: translateY(-50px) rotateX(180deg);
+}
+
+.envelop__seal {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  font-size: 2em;
+}
+
+/* ===================== CONTEÚDO DA CARTA ===================== */
+.envelop__content {
+  position: absolute;
+  top: 70px;
+  width: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px;
+  text-align: center;
+  opacity: 0;
+  transition: 0.5s;
+
+  overflow: auto;
+  max-height: 130px;
+  word-wrap: break-word;
+  line-height: 1.4em;
+  font-size: 16px;
+  background: rgb(0, 0, 0);
+  border-radius: 15px;
+}
+
+.envelop.open .envelop__content {
+  opacity: 1;
+}
+
+/* ===================== RODAPÉ ===================== */
+footer {
+  margin-top: 40px;
+  opacity: 0.8;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .carousel__track img {
+    height: 320px;
+  }
+
+  .carousel__btn {
+    width: 45px;
+    height: 45px;
+    font-size: 1.8em;
+  }
+
+  .carousel__thumbs img {
+    width: 60px;
+    height: 40px;
+  }
+
+  .envelop {
+    width: 90%;
+  }
+}
+.btn-open {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff3c6f, #ff85a2);
+  color: white;
+  font-size: 1em;
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
